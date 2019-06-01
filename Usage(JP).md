@@ -1,8 +1,8 @@
 # Index
-* [メニュー機能](#Menu)
-* [How to use graphs](#Graphs)
+* [Menu:メニューの操作方法](#Menu)
+* [Graphs:グラフの操作方法](#Graphs)
 ## Menu
-[back to Index](#index)
+[back to Top](#)
 * hoge
 * hoge
 * hoge
@@ -16,8 +16,8 @@
 * hoge
 * hoge
 
-## Graphs
-[back to Top](#)* hoge
+## Graphs [back to Top](#)
+[back to Top](#)
 * hoge
 * hoge
 * hoge
