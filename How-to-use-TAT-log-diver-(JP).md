@@ -1,5 +1,5 @@
 # Index
-* [メニュー機能](https://github.com/hirosejn/HJN/wiki/How-to-use-TAT-log-diver-%5BJP%5D#%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E6%A9%9F%E8%83%BD)
+* [メニュー機能](./How-to-use-TAT-log-diver-(JP)#how-to-use-menu)
 * [How to use graphs](./How-to-use-TAT-log-diver-(JP)#how-to-use-menu)
 * hoge
 * hoge
