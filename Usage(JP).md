@@ -183,4 +183,61 @@ batch[2-5sec evry3min]：処理時間２～５秒のオン中バッチ取引（D
 サンプル99(for test)の仕様　[↑](#)
 -------------------
 
+* 概要
+
 > デグレードテスト用シナリオ（描画バリエーションの網羅率の高い短いシナリオ）
+>
+> デッドロックが発生し、タイムアウトで解消
+
+* 詳細
+
+{
+"log" : 1,
+"start" : "1970/01/02 00:00:00.000",
+"end"   : "30.0*sec",
+> 2017/01/02 00:00:00.000 を基準、最大30秒後までシミュレーション実行、エラーログのみ出力
+
+"resources" : [
+  {"type" :"DB",  "thread":2,  "timeout": "5*sec", "q":1,  "qWait":"2*sec"}
+],
+> DBサーバ：2スレッド、トランザクション処理タイムアウトエラー：5秒、コネクションプール：1個、コネクション取得待ち：2秒でエラー
+
+"models" : [
+ { "TEST-AB" : {
+    "baseModel":  {"holds": ["DB"], "tatMin": "2*ms", "tat":"2*ms"},
+    "sequence": [{"hold":"TBL_A", "tatMin":"1*sec", "tat":"1*sec"}],
+    "sequence": [{"hold":"TBL_B", "tatMin":"3*sec", "tat":"3*sec"}],
+    "times": 2, "thinkTimeMin":"1*sec", "thinkTime": "1*sec"}},
+> バッチ取引AB(TEST-AB)：１ユーザあたり１秒毎に２回迄ジョブ起動、DB更新のみ、
+> 
+> 処理内容 4秒処理（1秒スリープ＞ TBL_Aを排他＞３秒スリープ＞TBL_Bを排他）＋1秒＋4秒
+
+ { "TEST-BA" : {
+    "baseModel":  {"holds": ["DB"], "tatMin": "2*ms", "tat":"2*ms"},
+    "sequence": [{"hold":"TBL_B", "tatMin":"1*sec", "tat":"1*sec"}],
+    "sequence": [{"hold":"TBL_A", "tatMin":"3*sec", "tat":"3*sec"}],
+    "times": 2, "thinkTimeMin":"1*sec", "thinkTime": "1*sec"}}
+    ],
+> バッチ取引BA(TEST-BA)：１ユーザあたり１秒毎に２回迄ジョブ起動、DB更新のみ、
+> 
+> 処理内容 4秒処理（1秒スリープ＞ TBL_Bを排他＞３秒スリープ＞TBL_Aを排他）＋1秒＋4秒処理
+
+"clients" : [
+> 
+
+  {"num": 1,"start":"0*sec", "end":"0*sec", "model":"TEST-AB","user" :"testAB1"},
+> 0秒後に、ユーザtestAB1が、TEST-AB起動
+
+  {"num": 1,"start":"1*sec", "end":"1*sec", "model":"TEST-AB","user" :"testAB2"},
+> 1秒後に、ユーザtestAB2が、TEST-AB起動
+
+  {"num": 1,"start":"3*sec", "end":"3*sec", "model":"TEST-BA","user" :"testBA3"},
+> 3秒後に、ユーザtestBA3が、TEST-BA起動
+
+  {"num": 1,"start":"4*sec", "end":"4*sec", "model":"TEST-BA","user" :"testBA4"}
+> 4秒後に、ユーザtestBA4が、TEST-BA起動
+
+ ]
+}
+> 
+
