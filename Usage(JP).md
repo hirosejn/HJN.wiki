@@ -115,7 +115,14 @@ TAT log diver を起動すると、サンプルシミュレーションシナリ
 ### Menu-Download
 メニュー／Downloadの操作方法　[↑](#)
 -------------------
-_Under construction_
+- **Upper graph image(.png)** ボタン：上段グラフの図をpng形式でダウンロード。初期ファイル名　graph.png
+- **Upper graph data(.csv)** ボタン：上段グラフに表示しているデータを、CSV形式でダウンロード（改行コード、デリミタはFileメニューの指定値を適用）。
+- **Upper graph log records(.csv)** ボタン：上段グラフに表示しているデータの元データを、処理終了時刻順に、入力ファイルのレコードフォーマットでダウンロード（改行コード、デリミタ等も元ファイルのまま加工せずに適用）
+>  
+- **Detail graph image(.png)** ボタン：下段グラフの図をpng形式でダウンロード。初期ファイル名　graph.png
+- **Detail graph data(.csv)** ボタン：下段グラフに表示しているデータを、CSV形式でダウンロード（改行コード、デリミタはFileメニューの指定値を適用）
+- **Detail graph log records(.csv)** ボタン：下段グラフに表示しているデータを、処理終了時刻順に、入力ファイルのレコードフォーマットでダウンロード（改行コード、デリミタ等も元ファイルのまま加工せずに適用）
+- **Detail conc log records(.csv)** ボタン：下段グラフに表示用に選択したCONC（同時処理数）時に処理しているデータを、処理終了時刻順に、入力ファイルのレコードフォーマットでダウンロード。（CONC指定時以外の場合はCONC最大値を基準）
 
 ### Menu-BottomDetailGraph
 メニュー／Bottom detail graphの操作方法　[↑](#)
@@ -125,7 +132,8 @@ _Under construction_
 ### Menu-Help
 メニュー／Helpの操作方法　[↑](#)
 -------------------
-_Under construction_
+- **about TAT log diver** ボタン："TAT log diver"のコピーライト、関連ＵＲＬをダイアログ表示
+
 
 
 ***
