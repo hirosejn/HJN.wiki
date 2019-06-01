@@ -1,8 +1,8 @@
 # Index
-* [メニュー機能](./Usage(JP)#Menu)
+* [メニュー機能](#Menu)
 * [How to use graphs](./Usage(JP)#Graphs)
 ## Menu
-* [back to Index](./How-to-use-TAT-log-diver-(JP)#index)
+[back to Index](./Usage(JP)#index)
 * hoge
 * hoge
 * hoge
