@@ -1,20 +1,25 @@
 # Index
-[**Menu　メニューの操作方法**](#Menu)
-
-[　Menu-File　Fileメニューの操作方法](#Menu-File)
-
-[　Menu-Filter　Filterメニューの操作方法](#Menu-Filter)
-
-
 [**Graphs　グラフの操作方法**](#Graphs)
 
+[**Menu　メニューの操作方法**](#Menu)
+1. [>File](#>File)
+2. [> Filter](#Menu-Filter)
+3. [> Simulator](#Menu-Simulator)
+4. [> View](#Menu-View)
+5. [> Download](#Menu-Download)
+6. [> Bottom detail graph](#Menu-BottomDetailGraph)
+7. [> Help](#Menu-Help)
 
 [**Simulator　シミュレーターの操作方法**](#Simulator)
+1. [Simulator-scenario　サンプルシミュレーターのシナリオ](#Simulator-scenario)
+2. [Simulator-JSON　シミュレーターのJSON構文仕様](#Simulator-JSON)
 
-[　Simulator-scenario　サンプルシミュレーターのシナリオ](#Simulator-scenario)
+***
+## Graphs
+グラフの操作方法　[back to Top](#)
+--------------------------------------
 
-
-[　Simulator-JSON　シミュレーターのJSON構文仕様](#Simulator-JSON)
+_Under construction_
 
 
 ***
@@ -26,21 +31,13 @@
 メニュー／Fileの操作方法
 -------------------
 
-* Under construction
+_Under construction_
 
 ### Menu-Filter
 メニュー／Filterの操作方法
 -------------------
 
-* Under construction
-
-***
-## Graphs
-グラフの操作方法　[back to Top](#)
---------------------------------------
-
-* Under construction
-
+_Under construction_
 
 ***
 ## Simulator-scenario
@@ -55,12 +52,16 @@ TAT log diver を起動すると、サンプルシミュレーションシナリ
 サンプルシミュレーターのシナリオ
 --------------------------------------
 
-* Under construction
+* 1 hour with table(B) lock.
+> online[100-500ms 2-5tps]：レスポンス100～500ミリ秒のオンライン取引を２～５tpsで発行
 
+> batch[2-5sec evry3min]：処理時間２～５秒のオン中バッチ取引（DB更新あり）を３分毎に起動
+
+* for test
 
 ### Simulator-JSON
 シミュレーターのJSON構文仕様
 --------------------------------------
 
-* Under construction
+_Under construction_
 
