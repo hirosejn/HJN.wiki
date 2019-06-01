@@ -10,9 +10,10 @@
 6. [> Bottom detail graph](#Menu-BottomDetailGraph)
 7. [> Help](#Menu-Help)
 
-[**Simulator　シミュレーターの操作方法**](#Simulator)
-1. [Simulator-scenario　サンプルシミュレーターのシナリオ](#Simulator-scenario)
-2. [Simulator-JSON　シミュレーターのJSON構文仕様](#Simulator-JSON)
+[**Simulator　シミュレーションシナリオの仕様**](#Simulator)
+1. [Simulator-01　サンプル01(1 hour with table block.)の仕様](#Simulator-01)
+2. [Simulator-99　サンプル99(for test)の仕様](#Simulator-99)
+
 
 ***
 ## Graphs
@@ -61,9 +62,13 @@ TAT log diver を起動すると、サンプルシミュレーションシナリ
 
 
 ***
-## Simulator-scenario
-サンプルシミュレーターのシナリオ　[↑](#)
+## Simulator
+シミュレーションシナリオの仕様　[↑](#)
 --------------------------------------
+
+### Simulator-01
+サンプル01(1 hour with table block.)の仕様　[↑](#)
+-------------------
 
 * 1 hour with table block.
 > online[100-500ms 2-5tps]：レスポンス100～500ミリ秒のオンライン取引を２～５tpsで発行
@@ -121,35 +126,53 @@ TAT log diver を起動すると、サンプルシミュレーションシナリ
       {"tatMin":50, "tat":50, "note":"updateB", "hold":"TBL_B"},
       {"tatMin":80, "tat":100,"note":"updateC", "hold":"TBL_C"}
     ]}},
+> オンライン取引１(ON-1)：１取引あたり3～10秒毎に60リクエスト発行、Web-AP-DBの３層AP、各レイヤ呼出し時に2～5msの通信遅延あり、
+>　処理内容 30～50ms 参照排他なしSQL　＞　50ms TBL_B排他SQL　＞ 80~100ms TBL_C排他SQL（更新処理を想定）
+
  { "ON-2" : {
     "times": 60, "thinkTimeMin":"500*ms", "thinkTime": "1*sec",
     "baseModel":  {"holds": ["WEB","AP","DB"], "tatMin": "2*ms", "tat":"5*ms"},
     "sequence": [
       {"tatMin":"100*ms", "tat":"500*ms", "hold":""}
     ]}},
+> オンライン取引２(ON-2)：１取引あたり500ミリ秒~1秒毎に60リクエスト発行、Web-AP-DBの３層AP、各レイヤ呼出し時に2～5msの通信遅延あり、
+>　処理内容 100～500ms 排他なし（一覧参照処理を想定）
+
  { "BATCH-1" : {
     "baseModel":  {"holds": ["DB"], "tatMin": "2*ms", "tat":"5*ms"},
     "sequence": [
       {"tatMin":"2*sec","tat":"5*sec","note":"updateB","hold":"TBL_B"}
     ]}}
+> バッチ取引２(BATCH-1)：１取引あたり１ジョブ、DB更新のみ、各レイヤ呼出し時に2～5msの通信遅延あり、
+> 処理内容 2～5秒 TBL_Bを排他（長時間トランザクションのオン中バッチを想定）
+
 ],
 
 "clients" : [
+>  "clients：仮想アプリケーションの起動クライアントの定義",
+>  "num:作成クライアント数、start～endの間で、ランダム（指数分布）に指定回数起動する",
+>  "start/end:仮想クライアント作成/終了時刻、先頭で宣言したstartからの相対時刻",
+>  "model:modelsで宣言したモデル名",
+>  "user:user+通番 のユーザ名で仮想クライアントが作成される",
+
   {"num":100,"start":"16.0*h", "end":"17.0*h", "model":"ON-1",  "user" :"userU", "message":"select A update B,C"},
+> 16:00～17:00 に、userUが、ON-1（更新系）を100回発行
+
   {"num": 20,"start":"16.5*h", "end":"16.6*h", "model":"ON-1",  "user" :"userT", "message":"select A update B,C 【増】"},
+> 16:30～16:36 に、userTが、ON-1（更新系）を20回発行（一時的取引集中）
+
   {"num":100,"start":"16.0*h", "end":"17.0*h", "model":"ON-2",  "user" :"userS", "message":"排他なし(WEBのみ)"},
+> 16:00～17:00 に、userSが、ON-2（参照系）を100回発行
+
   {"num": 20,"start":"16.0*h", "end":"17.0*h", "model":"BATCH-1","user":"userB", "message":"バッチ処理 update B＊＊＊＊＊"}
+> 16:00～17:00 に、userBが、BATCH-1（更新系）を20回発行
+
 ]
 }
+> 
 
+### Simulator-99
+サンプル99(for test)の仕様　[↑](#)
+-------------------
 
-* for test
 > デグレードテスト用シナリオ（描画バリエーションの網羅率の高い短いシナリオ）
-
-
-***
-## Simulator-JSON
-シミュレーターのJSON構文仕様　[↑](#)
---------------------------------------
-
-_Under construction_
