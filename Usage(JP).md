@@ -16,7 +16,8 @@
 * hoge
 * hoge
 
-## Graphs [back to Top](#)
+## Graphs
+グラフ
 [back to Top](#)
 * hoge
 * hoge
