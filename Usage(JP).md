@@ -115,14 +115,14 @@ TAT log diver を起動すると、サンプルシミュレーションシナリ
 ### Menu-Download
 メニュー／Downloadの操作方法　[↑](#)
 -------------------
-- **Upper graph image(.png)** ボタン：上段グラフの図をpng形式でダウンロード。初期ファイル名　graph.png
-- **Upper graph data(.csv)** ボタン：上段グラフに表示しているデータを、CSV形式でダウンロード（改行コード、デリミタはFileメニューの指定値を適用）。
-- **Upper graph log records(.csv)** ボタン：上段グラフに表示しているデータの元データを、処理終了時刻順に、入力ファイルのレコードフォーマットでダウンロード（改行コード、デリミタ等も元ファイルのまま加工せずに適用）
+- **Upper graph image(.png)** ボタン：上段グラフの図をpng形式で、初期ファイル名 graph.png でダウンロード。
+- **Upper graph data(.csv)** ボタン：上段グラフに表示しているデータを、CSV形式で（改行コード、デリミタはFileメニューの指定値を適用）初期ファイル名 graph.csv でダウンロード。
+- **Upper graph log records(.csv)** ボタン：上段グラフに表示しているデータの元データを、処理終了時刻順に、入力ファイルのレコードフォーマット（改行コード、デリミタ等も元ファイルのまま加工せずに適用）で、初期ファイル名 tatlog.csv でダウンロード。
 >  
-- **Detail graph image(.png)** ボタン：下段グラフの図をpng形式でダウンロード。初期ファイル名　graph.png
-- **Detail graph data(.csv)** ボタン：下段グラフに表示しているデータを、CSV形式でダウンロード（改行コード、デリミタはFileメニューの指定値を適用）
-- **Detail graph log records(.csv)** ボタン：下段グラフに表示しているデータを、処理終了時刻順に、入力ファイルのレコードフォーマットでダウンロード（改行コード、デリミタ等も元ファイルのまま加工せずに適用）
-- **Detail conc log records(.csv)** ボタン：下段グラフに表示用に選択したCONC（同時処理数）時に処理しているデータを、処理終了時刻順に、入力ファイルのレコードフォーマットでダウンロード。（CONC指定時以外の場合はCONC最大値を基準）
+- **Detail graph image(.png)** ボタン：下段グラフに対して上段と同じ処理。
+- **Detail graph data(.csv)** ボタン：下段グラフに対して上段と同じ処理。
+- **Detail graph log records(.csv)** ボタン：下段グラフに対して上段と同じ処理。
+- **Detail conc log records(.csv)** ボタン：下段グラフに表示用に選択したCONC（同時処理数）時に処理しているデータを、処理終了時刻順に、入力ファイルのレコードフォーマットで、初期ファイル名 conclog.csv でダウンロード。（CONC指定時以外の場合はCONC最大値を基準）。
 
 ### Menu-BottomDetailGraph
 メニュー／Bottom detail graphの操作方法　[↑](#)
