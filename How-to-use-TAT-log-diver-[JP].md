@@ -1,6 +1,6 @@
 # TAT log diverの使い方
-[メニュー機能](https://github.com/hirosejn/HJN/wiki/How-to-use-TAT-log-diver-%5BJP%5D#%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E6%A9%9F%E8%83%BD)
-グラフ操作方法
+* [メニュー機能](https://github.com/hirosejn/HJN/wiki/How-to-use-TAT-log-diver-%5BJP%5D#%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E6%A9%9F%E8%83%BD)
+* [ほげ](./How-to-use-TAT-log-diver-%5BJP%5D#%E3%82%B0%E3%83%A9%E3%83%95%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95)
 * hoge
 * hoge
 * hoge
