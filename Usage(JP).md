@@ -2,7 +2,7 @@
 [**Graphs　グラフの操作方法**](#Graphs)
 
 [**Menu　メニューの操作方法**](#Menu)
-1. [>File](#>File)
+1. [> File](#Menu-File)
 2. [> Filter](#Menu-Filter)
 3. [> Simulator](#Menu-Simulator)
 4. [> View](#Menu-View)
@@ -27,7 +27,7 @@ _Under construction_
 メニューの操作方法　[back to Top](#)
 --------------------------------------
 
-### >File
+### Menu-File
 メニュー／Fileの操作方法
 -------------------
 
