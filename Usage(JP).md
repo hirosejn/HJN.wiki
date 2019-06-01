@@ -1,8 +1,8 @@
 # Index
 * [メニュー機能](#Menu)
-* [How to use graphs](./Usage(JP)#Graphs)
+* [How to use graphs](#Graphs)
 ## Menu
-[back to Index](./Usage(JP)#index)
+[back to Index](#index)
 * hoge
 * hoge
 * hoge
